@@ -2,25 +2,10 @@ import 'package:finance_app/services/balance_calculator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'models/transaction.dart';
 import 'models/account.dart';
+import 'models/money.dart';
 
 void main() {
-  const checking = Account(id: 'a1', name: 'Checking', kind: AccountKind.checking);
-  const card = Account(id: 'a2', name: 'Visa', kind: AccountKind.creditCard);
-
-  final transactions = [
-    Transaction(id: 't1', title: 'Paycheck', amountCents: 200000, date: DateTime.now(), 
-      category: 'Salary', type: TransactionType.income, accountId: 'a1'),
-    Transaction(id: 't2', title: 'Groceries', amountCents: 10000, date: DateTime.now(),
-      category: 'Food', type: TransactionType.expense, accountId: 'a1'),
-    Transaction(id: 't3', title: 'Shell', amountCents: 5921, date: DateTime.now(),
-      category: 'Expense', type: TransactionType.expense, accountId: 'a2'),
-    Transaction(id: 't4', title: 'Card Payment', amountCents: 4000, date: DateTime.now(),
-      category: 'Payment', type: TransactionType.transfer, accountId: 'a1', toAccountId: 'a2'),
-  ];
-
-  debugPrint(calculateBalance(checking, transactions).toString());
-  debugPrint(calculateBalance(card, transactions).toString());
-  debugPrint((19.99 * 100).toString());
+  
 
   runApp(const MyApp());
 }
