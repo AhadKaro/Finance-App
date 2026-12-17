@@ -17,4 +17,6 @@ final sampleTransactions = [
     category: 'Transport', type: TransactionType.expense, accountId: 'a1',),
   Transaction(id: 't4', title: 'Zelle', amountCents: 1992, date: DateTime(2026, 12, 15),
     category: 'Zelle', type: TransactionType.transfer, accountId: 'a1', toAccountId: 'a2'),
+  Transaction(id: 't5', title: 'BJs', amountCents: 4500, date: DateTime(2026, 12, 15),
+    category: 'Food', type: TransactionType.expense, accountId: 'a2'),
 ];
