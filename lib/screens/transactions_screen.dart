@@ -1,34 +1,68 @@
-import 'package:finance_app/services/balance_calculator.dart';
 import 'package:material_ui/material_ui.dart';
+import '../services/balance_calculator.dart';
 import '../data/sample_data.dart';
 import '../widgets/transaction_tile.dart';
 import '../widgets/summary_card.dart';
-import '../services/balance_calculator.dart';
+import '../models/transaction.dart';
 
-class TransactionsScreen extends StatelessWidget {
+class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
 
   @override
+  State<TransactionsScreen> createState() => _TransactionsScreenState();
+}
+
+class _TransactionsScreenState extends State<TransactionsScreen> {
+  final List<Transaction> _transactions = [...sampleTransactions];
+
+  List<Transaction> get _sortedTransactions {
+        final sorted = [..._transactions];
+        sorted.sort((a, b) => b.date.compareTo(a.date));
+        return sorted;
+  }
+
+  void _addTestTransaction() {
+    setState(() {
+      _transactions.add(
+        Transaction(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          title: 'Coffee',
+          amountCents: 450,
+          date: DateTime.now(),
+          category: 'Food',
+          type: TransactionType.expense,
+          accountId: 'a2',
+        ),
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final transactions = _sortedTransactions;
     return Scaffold(
       appBar: AppBar(title: const Text('Transactions')),
       body: Column(
         children: [
           SummaryCard(
-            assetsCents: totalAssets(sampleAccounts, sampleTransactions),
-            owedCents: totalOwed(sampleAccounts, sampleTransactions),
-            netWorthCents: netWorth(sampleAccounts, sampleTransactions),
+            assetsCents: totalAssets(sampleAccounts, _transactions),
+            owedCents: totalOwed(sampleAccounts, _transactions),
+            netWorthCents: netWorth(sampleAccounts, _transactions),
           ),
           Expanded(
             child: ListView.builder(
-              itemCount: sampleTransactions.length,
+              itemCount: transactions.length,
               itemBuilder: (context, index) {
-                return TransactionTile(transaction: sampleTransactions[index], 
+                return TransactionTile(transaction: transactions[index], 
                   accountNames: accountNames,);
               }
             ),
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _addTestTransaction,
+        child: const Icon(Icons.add),
       ),
     );
   }
