@@ -17,7 +17,11 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
 
   List<Transaction> get _sortedTransactions {
         final sorted = [..._transactions];
-        sorted.sort((a, b) => b.date.compareTo(a.date));
+        sorted.sort((a, b) {
+          final byDate = b.date.compareTo(a.date);
+          if (byDate != 0) return byDate;
+          return b.id.compareTo(a.id);
+        });
         return sorted;
   }
 

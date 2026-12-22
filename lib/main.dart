@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'screens/transactions_screen.dart';
+import 'models/money.dart';
 
 
 void main() {
   
-
   runApp(const MyApp());
 }
 

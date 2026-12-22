@@ -26,4 +26,14 @@ class Money {
 
     return buffer.toString();
   }
+
+  static int? parse(String input) {
+    final cleaned = input.trim().replaceAll('\$', '').replaceAll(',', '');
+    final match = RegExp(r'^(\d+)(?:\.(\d{1,2}))?$').firstMatch(cleaned);
+    if (match == null) return null;
+
+    final dollars = int.parse(match.group(1)!);
+    final centsText = (match.group(2) ?? '').padRight(2, '0');
+    return dollars * 100 + int.parse(centsText);
+  }
 }
