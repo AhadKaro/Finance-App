@@ -1,3 +1,4 @@
+import 'package:finance_app/screens/add_transaction_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import '../services/balance_calculator.dart';
 import '../data/sample_data.dart';
@@ -25,20 +26,14 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         return sorted;
   }
 
-  void _addTestTransaction() {
-    setState(() {
-      _transactions.add(
-        Transaction(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          title: 'Coffee',
-          amountCents: 450,
-          date: DateTime.now(),
-          category: 'Food',
-          type: TransactionType.expense,
-          accountId: 'a2',
-        ),
-      );
-    });
+  Future<void> _openAddForm() async {
+    final result = await Navigator.push<Transaction>(
+      context,
+      MaterialPageRoute(builder: (context) => const AddTransactionScreen()),
+    );
+    if (result != null && mounted) {
+      setState(() => _transactions.add(result));
+    }
   }
 
   @override
@@ -65,7 +60,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _addTestTransaction,
+        onPressed: _openAddForm,
         child: const Icon(Icons.add),
       ),
     );
