@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../data/sample_data.dart';
 import '../models/money.dart';
 import '../models/transaction.dart';
+import '../data/categories.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -18,6 +19,23 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
   TransactionType _type = TransactionType.expense;
   String _accountId = sampleAccounts.first.id;
+  String _category = expenseCategories.first;
+  DateTime _date = DateTime.now();
+
+  List<String> get _categories =>
+    _type == TransactionType.income ? incomeCategories : expenseCategories;
+
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(
+      context: context, 
+      initialDate: _date, 
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null && mounted) {
+      setState(() => _date = picked);
+    }
+  }
 
   @override
   void dispose() {
@@ -33,8 +51,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       title: _titleController.text.trim(),
       amountCents: Money.parse(_amountController.text)!,
-      date: DateTime.now(),
-      category: 'Uncategorized',
+      date: _date,
+      category: _category,
       type: _type,
       accountId: _accountId,
     );
@@ -63,9 +81,13 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               ],
               selected: {_type},
               onSelectionChanged: (selection) {
-                setState(() => _type = selection.first);
+                setState(() {
+                  _type = selection.first;
+                  _category = _categories.first;
+                });
               },
             ),
+
             const SizedBox(height: 16),
             TextFormField(
               controller: _titleController,
@@ -77,6 +99,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 return null;
               },
             ),
+
             const SizedBox(height: 16),
             TextFormField(
               controller: _amountController,
@@ -94,6 +117,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 return null;
               },
             ),
+
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               initialValue: _accountId,
@@ -106,6 +130,28 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 if (value != null) setState(() => _accountId = value);
               },
             ),
+
+            const SizedBox(height: 16),
+            DropdownButtonFormField<String>(
+              key: ValueKey(_type),
+              initialValue: _category,
+              decoration: const InputDecoration(labelText: 'Category'),
+              items: [
+                for (final category in _categories)
+                  DropdownMenuItem(value: category, child: Text(category)),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _category = value);
+              },
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Date'),
+              subtitle: Text(MaterialLocalizations.of(context).formatMediumDate(_date)),
+              trailing: const Icon(Icons.calendar_today),
+              onTap: _pickDate,
+            ),
+
             const SizedBox(height: 24),
             FilledButton(onPressed: _save, child: const Text('Save')),
           ],

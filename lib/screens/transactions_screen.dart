@@ -52,8 +52,9 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
             child: ListView.builder(
               itemCount: transactions.length,
               itemBuilder: (context, index) {
-                return TransactionTile(transaction: transactions[index], 
-                  accountNames: accountNames,);
+                return TransactionTile(transaction: transactions[index],
+                  accountNames: accountNames,
+                );
               }
             ),
           ),

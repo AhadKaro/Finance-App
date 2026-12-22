@@ -3,6 +3,10 @@
 *.log
 *.pyc
 *.swp
+*.db
+*.sqlite
+*.sqlite3
+.env
 .DS_Store
 .atom/
 .build/

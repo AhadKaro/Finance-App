@@ -47,6 +47,7 @@ class TransactionTile extends StatelessWidget {
 
     final isIncome = transaction.type == TransactionType.income;
     final signedCents = _signedCents();
+    final date = MaterialLocalizations.of(context).formatShortMonthDay(transaction.date);
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -56,7 +57,7 @@ class TransactionTile extends StatelessWidget {
           child: Icon(icon, color: colors.onPrimaryContainer),
         ),
         title: Text(transaction.title),
-        subtitle: Text(_subtitle()),
+        subtitle: Text('${_subtitle()} • $date'),
         trailing: Text(
           Money(signedCents).format(),
           style: TextStyle(
